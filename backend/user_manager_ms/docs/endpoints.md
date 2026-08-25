@@ -186,15 +186,15 @@ Response:
 Request employee:
 
 ```json
-{"id_user":1001,"id_area":1}
+{"id_user":1001,"id_area":1,"id_workday":1}
 ```
 
-Campos obligatorios: `id_user`, `id_area`.
+Campos obligatorios: `id_user`, `id_area`, `id_workday`.
 
 Response:
 
 ```json
-{"data":{"id":1,"id_user":1001,"id_area":1},"date":"2026-08-24T08:00:00-05:00"}
+{"data":{"id":1,"id_user":1001,"id_area":1,"id_workday":1},"date":"2026-08-24T08:00:00-05:00"}
 ```
 
 ## 5. Modulo Auth

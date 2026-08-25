@@ -283,13 +283,13 @@ class UserManagerApplicationTests {
                         .content("{\"start_hour\":\"06:00\",\"end_hour\":\"14:00\"}"))
                 .andExpect(status().isOk())
                 .andReturn();
-        int workday_id = object_mapper.readTree(workday.getResponse().getContentAsString()).at("/data/id").asInt();
+        int new_workday_id = object_mapper.readTree(workday.getResponse().getContentAsString()).at("/data/id").asInt();
 
-        mock_mvc.perform(get("/api/basic-tables/workdays/" + workday_id).header(HttpHeaders.AUTHORIZATION, bearer()))
+        mock_mvc.perform(get("/api/basic-tables/workdays/" + new_workday_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.end_hour").value("14:00:00"));
 
-        mock_mvc.perform(put("/api/basic-tables/workdays/" + workday_id)
+        mock_mvc.perform(put("/api/basic-tables/workdays/" + new_workday_id)
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"start_hour\":\"07:00\",\"end_hour\":\"15:00\"}"))
@@ -348,7 +348,7 @@ class UserManagerApplicationTests {
                 .andExpect(status().isOk());
         mock_mvc.perform(delete("/api/basic-tables/document-types/" + new_document_type_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk());
-        mock_mvc.perform(delete("/api/basic-tables/workdays/" + workday_id).header(HttpHeaders.AUTHORIZATION, bearer()))
+        mock_mvc.perform(delete("/api/basic-tables/workdays/" + new_workday_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk());
         mock_mvc.perform(delete("/api/employees/" + employee_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk());
