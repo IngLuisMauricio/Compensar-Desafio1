@@ -19,6 +19,8 @@ public class WorkdayEntity {
     private LocalTime startHour;
     @Column(name = "end_hour")
     private LocalTime endHour;
+    @Column(name = "work_days")
+    private String workDays;
 
     public Integer getId() {
         return id;
@@ -42,5 +44,13 @@ public class WorkdayEntity {
 
     public void setEndHour(LocalTime endHour) {
         this.endHour = endHour;
+    }
+
+    public String getWorkDays() {
+        return workDays;
+    }
+
+    public void setWorkDays(String workDays) {
+        this.workDays = workDays;
     }
 }

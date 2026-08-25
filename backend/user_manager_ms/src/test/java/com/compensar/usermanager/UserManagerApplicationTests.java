@@ -92,6 +92,7 @@ class UserManagerApplicationTests {
         WorkdayEntity workday = new WorkdayEntity();
         workday.setStartHour(LocalTime.of(8, 0));
         workday.setEndHour(LocalTime.of(17, 0));
+        workday.setWorkDays("MON,TUE,WED,THU,FRI");
         workday_id = workday_repository.save(workday).getId();
 
         UserEntity user = new UserEntity();
@@ -167,9 +168,10 @@ class UserManagerApplicationTests {
         MvcResult workday = mock_mvc.perform(post("/api/basic-tables/workdays")
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"start_hour\":\"08:00\",\"end_hour\":\"17:00\"}"))
+                        .content("{\"start_hour\":\"08:00\",\"end_hour\":\"17:00\",\"work_days\":\"MON,TUE,WED,THU,FRI\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.start_hour").value("08:00:00"))
+                .andExpect(jsonPath("$.data.work_days").value("MON,TUE,WED,THU,FRI"))
                 .andReturn();
         int workday_id = object_mapper.readTree(workday.getResponse().getContentAsString()).at("/data/id").asInt();
 
@@ -280,21 +282,23 @@ class UserManagerApplicationTests {
         MvcResult workday = mock_mvc.perform(post("/api/basic-tables/workdays")
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"start_hour\":\"06:00\",\"end_hour\":\"14:00\"}"))
+                        .content("{\"start_hour\":\"06:00\",\"end_hour\":\"14:00\",\"work_days\":\"MON,WED,FRI\"}"))
                 .andExpect(status().isOk())
                 .andReturn();
         int new_workday_id = object_mapper.readTree(workday.getResponse().getContentAsString()).at("/data/id").asInt();
 
         mock_mvc.perform(get("/api/basic-tables/workdays/" + new_workday_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.end_hour").value("14:00:00"));
+                .andExpect(jsonPath("$.data.end_hour").value("14:00:00"))
+                .andExpect(jsonPath("$.data.work_days").value("MON,WED,FRI"));
 
         mock_mvc.perform(put("/api/basic-tables/workdays/" + new_workday_id)
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"start_hour\":\"07:00\",\"end_hour\":\"15:00\"}"))
+                        .content("{\"start_hour\":\"07:00\",\"end_hour\":\"15:00\",\"work_days\":\"TUE,THU,SAT\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.end_hour").value("15:00:00"));
+                .andExpect(jsonPath("$.data.end_hour").value("15:00:00"))
+                .andExpect(jsonPath("$.data.work_days").value("TUE,THU,SAT"));
 
         mock_mvc.perform(get("/api/users").header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk())

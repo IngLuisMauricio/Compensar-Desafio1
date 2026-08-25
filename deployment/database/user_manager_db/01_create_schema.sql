@@ -1,5 +1,3 @@
-\connect users_db;
-
 CREATE TABLE area(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE
@@ -13,7 +11,8 @@ CREATE TABLE rol(
 CREATE TABLE workday(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     start_hour TIME NOT NULL,
-    end_hour TIME NOT NULL
+    end_hour TIME NOT NULL,
+    work_days VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE document_type(
@@ -49,6 +48,8 @@ CREATE TABLE employee(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_user INTEGER NOT NULL,
     id_area INTEGER NOT NULL,
+    id_workday INTEGER NOT NULL,
     CONSTRAINT fk_employee_user FOREIGN KEY (id_user) REFERENCES app_user(document),
-    CONSTRAINT fk_employee_area FOREIGN KEY (id_area) REFERENCES area(id)
+    CONSTRAINT fk_employee_area FOREIGN KEY (id_area) REFERENCES area(id),
+    CONSTRAINT fk_employee_workday FOREIGN KEY (id_workday) REFERENCES workday(id)
 );

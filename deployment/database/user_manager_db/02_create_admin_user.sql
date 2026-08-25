@@ -1,5 +1,3 @@
-\connect users_db;
-
 WITH document_type_seed AS (
     INSERT INTO document_type(name)
     VALUES ('CC')
@@ -24,12 +22,12 @@ admin_user_seed AS (
         id_role
     )
     SELECT
-        999999999,
-        'Admin',
-        'Compensar',
-        300000000,
-        'admin@compensar.local',
-        'Compensar',
+        :admin_document,
+        :'admin_first_name',
+        :'admin_last_name',
+        :admin_phone,
+        :'admin_email',
+        :'admin_address',
         document_type_seed.id,
         role_seed.id
     FROM document_type_seed, role_seed
@@ -45,8 +43,8 @@ admin_user_seed AS (
 )
 INSERT INTO user_session(username, password_hash, id_user, active)
 SELECT
-    'admin',
-    '$2b$10$0Kn0Cnkdzr.Hk/L6SxVWYOJoeWCyPjUmaXV/.BEjywXrqwwcrEPC2',
+    :'admin_username',
+    :'admin_password_hash',
     admin_user_seed.document,
     FALSE
 FROM admin_user_seed

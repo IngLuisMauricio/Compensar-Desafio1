@@ -47,13 +47,13 @@ Impacto: la inyeccion queda concentrada en componentes Spring y constructores, p
 
 ### Medio - Secretos y credenciales por defecto versionados
 
-`deployment/docker-compose.yml` y `application.yml` incluyen `root/root` y un `JWT_SECRET` por defecto.
+Hallazgo historico resuelto en ajuste posterior: el compose raiz fue eliminado y las credenciales quedaron por variables de entorno por capa. `application.yml` no debe contener secretos reales.
 
 Impacto: debilita la postura de seguridad y contradice la regla de no introducir secretos o credenciales en codigo/config versionada.
 
 Evidencia:
 
-- `deployment/docker-compose.yml`
+- Composes por capa en `deployment/database/docker-compose.yml`, `deployment/backend/docker-compose.yml` y `deployment/frontend/docker-compose.yml`
 - `backend/user_manager_ms/src/main/resources/application.yml`
 
 ### Medio - `UserSession` de dominio contiene `password_hash`
@@ -84,7 +84,6 @@ Riesgos pendientes:
 
 ## Validaciones ejecutadas
 
-- `docker compose -f deployment/docker-compose.yml config`: exitoso.
+- Hallazgo historico: el compose raiz ya no aplica; la validacion vigente se ejecuta por capa.
 - `docker run --rm -v ${PWD}/backend/user_manager_ms:/workspace -w /workspace maven:3.9.9-eclipse-temurin-21 mvn -B verify`: exitoso.
 - Resultado backend: 6 tests ejecutados, 0 fallos, Jacoco indica que todos los checks de cobertura fueron cumplidos.
-

@@ -46,7 +46,7 @@ public class BasicTablesMapper {
     }
 
     public static Workday to_model_domain(WorkdayEntity entity) {
-        return new Workday(entity.getId(), entity.getStartHour(), entity.getEndHour());
+        return new Workday(entity.getId(), entity.getStartHour(), entity.getEndHour(), entity.getWorkDays());
     }
 
     public static WorkdayEntity to_workday_entity(Workday workday) {
@@ -54,6 +54,7 @@ public class BasicTablesMapper {
         entity.setId(workday.id());
         entity.setStartHour(workday.start_hour());
         entity.setEndHour(workday.end_hour());
+        entity.setWorkDays(workday.work_days());
         return entity;
     }
 }

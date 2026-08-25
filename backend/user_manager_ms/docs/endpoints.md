@@ -128,15 +128,17 @@ Response:
 Request workday:
 
 ```json
-{"start_hour":"08:00","end_hour":"17:00"}
+{"start_hour":"08:00","end_hour":"17:00","work_days":"MON,TUE,WED,THU,FRI"}
 ```
 
-Campos obligatorios: `start_hour`, `end_hour`.
+Campos obligatorios: `start_hour`, `end_hour`, `work_days`.
+
+`work_days` debe contener los dias laborales configurados para la jornada. Se recomienda usar codigos separados por coma: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
 
 Response:
 
 ```json
-{"data":{"id":1,"start_hour":"08:00:00","end_hour":"17:00:00"},"date":"2026-08-24T08:00:00-05:00"}
+{"data":{"id":1,"start_hour":"08:00:00","end_hour":"17:00:00","work_days":"MON,TUE,WED,THU,FRI"},"date":"2026-08-24T08:00:00-05:00"}
 ```
 
 ## 4. Modulo Employees

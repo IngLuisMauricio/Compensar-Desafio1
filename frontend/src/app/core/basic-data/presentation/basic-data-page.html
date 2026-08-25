@@ -15,6 +15,15 @@
       <app-ck-field label="Hora fin">
         <input type="time" formControlName="end_hour" />
       </app-ck-field>
+      <fieldset class="day-selector">
+        <legend>Dias laborales</legend>
+        @for (day of workdayOptions; track day.code) {
+          <label>
+            <input type="checkbox" [checked]="hasWorkDay(day.code)" (change)="toggleWorkDay(day.code, $event)" />
+            <span>{{ day.label }}</span>
+          </label>
+        }
+      </fieldset>
     } @else {
       <app-ck-field label="Nombre">
         <input type="text" formControlName="name" />

@@ -89,7 +89,7 @@
           <select formControlName="id_workday">
             <option [ngValue]="0">Seleccione</option>
             @for (workday of workdays(); track workday.id) {
-              <option [ngValue]="workday.id">{{ workday.start_hour }} - {{ workday.end_hour }}</option>
+              <option [ngValue]="workday.id">{{ workday.start_hour }} - {{ workday.end_hour }} ({{ workday.work_days }})</option>
             }
           </select>
         </app-ck-field>

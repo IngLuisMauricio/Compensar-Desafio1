@@ -18,6 +18,7 @@ import {
 import { BasicDataFacade } from '../application/basic-data.facade';
 
 type Row = Record<string, unknown> & { id?: number };
+type WorkdayOption = Readonly<{ code: string; label: string }>;
 
 @Component({
   selector: 'app-basic-data-page',
@@ -38,11 +39,21 @@ export class BasicDataPage implements OnInit, OnDestroy {
   protected readonly selectedId = signal<number | null>(null);
   protected readonly loading = signal(false);
   protected readonly message = signal('');
+  protected readonly workdayOptions: readonly WorkdayOption[] = [
+    { code: 'MON', label: 'Lunes' },
+    { code: 'TUE', label: 'Martes' },
+    { code: 'WED', label: 'Miercoles' },
+    { code: 'THU', label: 'Jueves' },
+    { code: 'FRI', label: 'Viernes' },
+    { code: 'SAT', label: 'Sabado' },
+    { code: 'SUN', label: 'Domingo' }
+  ];
 
   protected readonly form = this.formBuilder.nonNullable.group({
     name: ['', Validators.required],
     start_hour: ['08:00', Validators.required],
-    end_hour: ['17:00', Validators.required]
+    end_hour: ['17:00', Validators.required],
+    work_days: ['MON,TUE,WED,THU,FRI', Validators.required]
   });
 
   protected readonly columns = computed<readonly TableColumn<Row>[]>(() =>
@@ -50,7 +61,8 @@ export class BasicDataPage implements OnInit, OnDestroy {
       ? [
           { key: 'id', label: 'ID' },
           { key: 'start_hour', label: 'Inicio' },
-          { key: 'end_hour', label: 'Fin' }
+          { key: 'end_hour', label: 'Fin' },
+          { key: 'work_days', label: 'Dias' }
         ]
       : [
           { key: 'id', label: 'ID' },
@@ -106,7 +118,8 @@ export class BasicDataPage implements OnInit, OnDestroy {
     if (this.config().isWorkday) {
       this.form.patchValue({
         start_hour: String(row['start_hour']).slice(0, 5),
-        end_hour: String(row['end_hour']).slice(0, 5)
+        end_hour: String(row['end_hour']).slice(0, 5),
+        work_days: String(row['work_days'] ?? '')
       });
       return;
     }
@@ -136,7 +149,21 @@ export class BasicDataPage implements OnInit, OnDestroy {
   resetForm(): void {
     this.selectedId.set(null);
     this.message.set('');
-    this.form.reset({ name: '', start_hour: '08:00', end_hour: '17:00' });
+    this.form.reset({ name: '', start_hour: '08:00', end_hour: '17:00', work_days: 'MON,TUE,WED,THU,FRI' });
+  }
+
+  protected hasWorkDay(code: string): boolean {
+    return this.selectedWorkDays().includes(code);
+  }
+
+  protected toggleWorkDay(code: string, event: Event): void {
+    const checked = event.target instanceof HTMLInputElement && event.target.checked;
+    const days = this.selectedWorkDays().filter((day) => day !== code);
+    if (checked) {
+      days.push(code);
+    }
+    const orderedDays = this.workdayOptions.map((option) => option.code).filter((day) => days.includes(day));
+    this.form.patchValue({ work_days: orderedDays.join(',') });
   }
 
   private load(): void {
@@ -155,10 +182,15 @@ export class BasicDataPage implements OnInit, OnDestroy {
     if (this.config().isWorkday) {
       return {
         start_hour: value.start_hour,
-        end_hour: value.end_hour
+        end_hour: value.end_hour,
+        work_days: value.work_days
       } satisfies Workday;
     }
 
     return { name: value.name } satisfies BasicRecord;
+  }
+
+  private selectedWorkDays(): string[] {
+    return this.form.controls.work_days.value.split(',').filter(Boolean);
   }
 }

@@ -12,12 +12,15 @@ export function mapWorkdayApi(response: WorkdayApi): Workday {
   return {
     id: response.id,
     start_hour: normalizeHour(response.start_hour),
-    end_hour: normalizeHour(response.end_hour)
+    end_hour: normalizeHour(response.end_hour),
+    work_days: response.work_days ?? ''
   };
 }
 
 export function mapBasicDataApi(response: BasicDataRecordApi): BasicDataRecord {
-  return 'start_hour' in response || 'end_hour' in response ? mapWorkdayApi(response) : mapBasicRecordApi(response);
+  return 'start_hour' in response || 'end_hour' in response || 'work_days' in response
+    ? mapWorkdayApi(response)
+    : mapBasicRecordApi(response);
 }
 
 export function mapBasicDataRequest(record: BasicDataRecord): BasicDataRecordApi {
@@ -25,7 +28,8 @@ export function mapBasicDataRequest(record: BasicDataRecord): BasicDataRecordApi
     return {
       id: record.id,
       start_hour: record.start_hour,
-      end_hour: record.end_hour
+      end_hour: record.end_hour,
+      work_days: record.work_days
     };
   }
 

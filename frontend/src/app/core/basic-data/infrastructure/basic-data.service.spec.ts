@@ -39,24 +39,33 @@ describe('BasicDataService', () => {
 
   it('creates and updates workdays', (done) => {
     const service = TestBed.inject(BasicDataService);
-    http.post.mockReturnValue(of({ data: { id: 1, start_hour: '08:00', end_hour: '17:00' } }));
-    http.put.mockReturnValue(of({ data: { id: 1, start_hour: '09:00', end_hour: '18:00' } }));
+    http.post.mockReturnValue(of({ data: { id: 1, start_hour: '08:00', end_hour: '17:00', work_days: 'MON,FRI' } }));
+    http.put.mockReturnValue(of({ data: { id: 1, start_hour: '09:00', end_hour: '18:00', work_days: 'TUE,THU' } }));
 
-    service.create('workdays', { start_hour: '08:00', end_hour: '17:00' }).subscribe(() => {
-      expect(http.post).toHaveBeenCalledWith('/api/basic-tables/workdays', { start_hour: '08:00', end_hour: '17:00' });
-      service.update('workdays', 1, { start_hour: '09:00', end_hour: '18:00' }).subscribe((result) => {
-        expect(http.put).toHaveBeenCalledWith('/api/basic-tables/workdays/1', { start_hour: '09:00', end_hour: '18:00' });
+    service.create('workdays', { start_hour: '08:00', end_hour: '17:00', work_days: 'MON,FRI' }).subscribe(() => {
+      expect(http.post).toHaveBeenCalledWith('/api/basic-tables/workdays', {
+        start_hour: '08:00',
+        end_hour: '17:00',
+        work_days: 'MON,FRI'
+      });
+      service.update('workdays', 1, { start_hour: '09:00', end_hour: '18:00', work_days: 'TUE,THU' }).subscribe((result) => {
+        expect(http.put).toHaveBeenCalledWith('/api/basic-tables/workdays/1', {
+          start_hour: '09:00',
+          end_hour: '18:00',
+          work_days: 'TUE,THU'
+        });
         expect(result.start_hour).toBe('09:00');
+        expect(result.work_days).toBe('TUE,THU');
         done();
       });
     });
   });
 
   it('normalizes nullable api values through mappers', (done) => {
-    http.get.mockReturnValue(of({ data: [{ id: 1, start_hour: '08:00:00', end_hour: null }] }));
+    http.get.mockReturnValue(of({ data: [{ id: 1, start_hour: '08:00:00', end_hour: null, work_days: null }] }));
 
     TestBed.inject(BasicDataService).listWorkdays().subscribe((result) => {
-      expect(result).toEqual([{ id: 1, start_hour: '08:00', end_hour: '' }]);
+      expect(result).toEqual([{ id: 1, start_hour: '08:00', end_hour: '', work_days: '' }]);
       done();
     });
   });

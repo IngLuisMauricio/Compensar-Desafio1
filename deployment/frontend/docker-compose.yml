@@ -1,0 +1,18 @@
+name: compensar-desafio1
+
+services:
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/frontend/Dockerfile
+    image: compensar/desafio1-frontend:latest
+    container_name: Compensar-Desafio1-front
+    ports:
+      - "4200:80"
+    networks:
+      - frontend_net
+
+networks:
+  frontend_net:
+    name: compensar-desafio1_frontend_net
+    external: true

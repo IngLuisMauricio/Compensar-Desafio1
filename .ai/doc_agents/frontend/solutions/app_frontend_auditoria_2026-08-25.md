@@ -70,7 +70,7 @@ Cumple parcialmente:
 
 Riesgos pendientes:
 
-- Desarrollo apunta directo a `http://localhost:8090/api`, lo cual es valido para gateway local, pero debe mantenerse como variable de ambiente y no filtrarse a produccion.
+- Hallazgo historico resuelto en ajuste posterior: desarrollo apuntaba directo a `http://localhost:8090/api`; la configuracion vigente usa `/api` y el proxy Nginx del contenedor frontend.
 - El contrato frontend/backend de empleado no permite representar jornada laboral.
 
 ## Validaciones ejecutadas
@@ -78,4 +78,3 @@ Riesgos pendientes:
 - `npm test`: exitoso, 12 tests pasados, cobertura global de lineas 98.64%.
 - `npm run build`: exitoso.
 - `npm run lint`: fallido por analisis de `frontend/.angular/cache/**`.
-

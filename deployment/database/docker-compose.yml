@@ -1,0 +1,32 @@
+name: compensar-desafio1
+
+services:
+  database:
+    build:
+      context: ../..
+      dockerfile: deployment/database/Dockerfile
+    image: compensar/desafio1-database:latest
+    container_name: Compensar-Desafio1-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: users_db
+    volumes:
+      - user_manager_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d users_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal_db_net
+
+volumes:
+  user_manager_db_data:
+    name: compensar-desafio1_user_manager_db_data
+
+networks:
+  internal_db_net:
+    name: compensar-desafio1_internal_db_net
+    driver: bridge
+    internal: true

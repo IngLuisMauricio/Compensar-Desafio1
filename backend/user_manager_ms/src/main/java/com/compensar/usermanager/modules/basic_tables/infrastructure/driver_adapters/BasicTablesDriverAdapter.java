@@ -150,6 +150,7 @@ public class BasicTablesDriverAdapter implements BasicTablesGateway {
         WorkdayEntity entity = workday_repository.findById(id).orElseThrow(() -> new RecordNotFound("Workday not found"));
         entity.setStartHour(workday.start_hour());
         entity.setEndHour(workday.end_hour());
+        entity.setWorkDays(workday.work_days());
         return BasicTablesMapper.to_model_domain(workday_repository.save(entity));
     }
 

@@ -9,6 +9,7 @@ export interface Workday {
   readonly id?: number;
   readonly start_hour: string;
   readonly end_hour: string;
+  readonly work_days: string;
 }
 
 export type BasicDataRecord = BasicRecord | Workday;

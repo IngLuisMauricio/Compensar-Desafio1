@@ -17,7 +17,7 @@ public class BasicTablesPresentationMappers {
     }
 
     public static Workday to_model_domain(WorkdayRequest request) {
-        return new Workday(null, request.start_hour(), request.end_hour());
+        return new Workday(null, request.start_hour(), request.end_hour(), request.work_days());
     }
 
     public static BasicRecordResponse to_entity_response(BasicRecord model) {
@@ -25,6 +25,6 @@ public class BasicTablesPresentationMappers {
     }
 
     public static WorkdayResponse to_entity_response(Workday model) {
-        return new WorkdayResponse(model.id(), model.start_hour(), model.end_hour());
+        return new WorkdayResponse(model.id(), model.start_hour(), model.end_hour(), model.work_days());
     }
 }

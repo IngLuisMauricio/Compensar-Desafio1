@@ -1,8 +1,2 @@
-DROP DATABASE IF EXISTS users_db WITH (FORCE);
-CREATE DATABASE users_db
-    WITH
-    OWNER = root
-    ENCODING = 'UTF8'
-    LC_COLLATE = 'en_US.utf8'
-    LC_CTYPE   = 'en_US.utf8'
-    TEMPLATE = template0;
+-- The users_db database name is part of the deployment contract.
+-- The official Postgres image creates it from POSTGRES_DB=users_db.

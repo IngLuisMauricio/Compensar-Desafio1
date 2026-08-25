@@ -1,0 +1,29 @@
+name: compensar-desafio1
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: deployment/backend/Dockerfile
+    image: compensar/desafio1-backend:latest
+    container_name: Compensar-Desafio1-back
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/users_db
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?SPRING_DATASOURCE_USERNAME is required}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?SPRING_DATASOURCE_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRATION_MINUTES: 120
+    expose:
+      - "8080"
+    networks:
+      - frontend_net
+      - internal_db_net
+
+networks:
+  frontend_net:
+    name: compensar-desafio1_frontend_net
+    driver: bridge
+  internal_db_net:
+    name: compensar-desafio1_internal_db_net
+    external: true

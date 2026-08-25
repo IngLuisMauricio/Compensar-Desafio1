@@ -276,6 +276,6 @@ export class UsersPage implements OnInit, OnDestroy {
 
   private workdayLabel(id: number): string {
     const workday = this.workdays().find((record) => record.id === id);
-    return workday ? `${workday.start_hour} - ${workday.end_hour}` : '';
+    return workday ? `${workday.start_hour} - ${workday.end_hour} (${workday.work_days})` : '';
   }
 }

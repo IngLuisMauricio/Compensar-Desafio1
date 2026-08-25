@@ -2,18 +2,18 @@
 
 ## Alcance
 
-Ajuste de conexion frontend-backend para operar mediante gateway Docker sin exponer backend ni database directamente.
+Ajuste de conexion frontend-backend para operar mediante el gateway Nginx embebido en el contenedor frontend, sin exponer backend ni database directamente.
 
 ## Cambios implementados
 
-- `environment.development.ts` apunta al gateway local `http://localhost:8090/api`.
-- `deployment/frontend/nginx.conf` proxifica `/api/` hacia el servicio `gateway` en la red `frontend_net`.
-- El frontend se mantiene independiente del backend: no comparte red con `backend`; consume API por gateway.
+- `environment.development.ts` apunta a `/api`.
+- `deployment/frontend/nginx.conf` proxifica `/api/` hacia el servicio `backend:8080` en la red `frontend_net`.
+- El frontend se mantiene como contenedor independiente, instala Nginx y expone la API por `http://localhost:4200/api`.
 
 ## Validaciones ejecutadas
 
-- `POST http://localhost:4200/api/auth/login` con `admin / Admin123!`
+- Las validaciones finales de esta topologia se ejecutan en el ajuste de deployment posterior.
 
 ## Resultado
 
-El frontend puede consumir el backend usando rutas relativas `/api` y el gateway interno del compose.
+El frontend consume el backend usando rutas relativas `/api` y el proxy Nginx de su propio contenedor.
