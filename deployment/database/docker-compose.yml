@@ -2,19 +2,22 @@ name: compensar-desafio1
 
 services:
   database:
-    build:
-      context: ../..
-      dockerfile: deployment/database/Dockerfile
-    image: compensar/desafio1-database:latest
+    image: postgres:16
     container_name: Compensar-Desafio1-db
+    env_file:
+      - .env
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
-      POSTGRES_DB: users_db
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      APP_DATABASE_NAME: ${APP_DATABASE_NAME:?}
+      APP_DATABASE_OWNER: ${APP_DATABASE_OWNER:?}
     volumes:
       - user_manager_db_data:/var/lib/postgresql/data
+      - ./scripts/00_run_database_scripts.sh:/docker-entrypoint-initdb.d/00_run_database_scripts.sh:ro
+      - ./user_manager_db:/database-scripts:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d users_db"]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${APP_DATABASE_NAME}\""]
       interval: 10s
       timeout: 5s
       retries: 5

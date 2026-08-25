@@ -7,8 +7,8 @@ Ajuste de conexion frontend-backend para operar mediante el gateway Nginx embebi
 ## Cambios implementados
 
 - `environment.development.ts` apunta a `/api`.
-- `deployment/frontend/nginx.conf` proxifica `/api/` hacia el servicio `backend:8080` en la red `frontend_net`.
-- El frontend se mantiene como contenedor independiente, instala Nginx y expone la API por `http://localhost:4200/api`.
+- `deployment/frontend/nginx.conf` proxifica `/api/` usando la variable `BACKEND_PROXY_URL`.
+- El frontend se mantiene como contenedor independiente, instala Nginx y expone la API usando variables de la capa frontend.
 
 ## Validaciones ejecutadas
 
@@ -16,4 +16,4 @@ Ajuste de conexion frontend-backend para operar mediante el gateway Nginx embebi
 
 ## Resultado
 
-El frontend consume el backend usando rutas relativas `/api` y el proxy Nginx de su propio contenedor.
+El frontend consume el backend usando rutas relativas y el proxy Nginx de su propio contenedor.

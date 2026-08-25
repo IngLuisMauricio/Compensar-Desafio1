@@ -1,3 +1,5 @@
+\connect :app_database_name;
+
 CREATE TABLE area(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE

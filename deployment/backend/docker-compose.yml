@@ -7,13 +7,15 @@ services:
       dockerfile: deployment/backend/Dockerfile
     image: compensar/desafio1-backend:latest
     container_name: Compensar-Desafio1-back
+    env_file:
+      - .env
     environment:
-      SERVER_PORT: 8080
-      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/users_db
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?SPRING_DATASOURCE_USERNAME is required}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?SPRING_DATASOURCE_PASSWORD is required}
-      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      JWT_EXPIRATION_MINUTES: 120
+      SERVER_PORT: ${SERVER_PORT:?}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:?}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:?}
     expose:
       - "8080"
     networks:

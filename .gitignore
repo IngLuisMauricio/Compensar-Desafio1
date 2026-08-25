@@ -4,6 +4,8 @@
 !.env.example
 !.env.template
 !.env.sample
+frontend/src/environments/environment.development.ts
+!frontend/src/environments/environment.development.example.ts
 *.pem
 *.key
 *.p12

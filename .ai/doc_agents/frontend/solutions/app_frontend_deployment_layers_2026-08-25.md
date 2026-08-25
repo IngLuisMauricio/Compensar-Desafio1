@@ -6,14 +6,14 @@ Se ajusto la organizacion de `deployment` para que la raiz contenga solo las tre
 
 ## Ajustes realizados
 
-- `deployment/frontend/README.md` contiene la documentacion de despliegue, porque el gateway Nginx y la exposicion HTTP externa viven en la capa frontend.
+- `deployment/README.md` contiene la documentacion de despliegue por capas y los comandos simples `docker compose up -d --build`.
 - `deployment/frontend/docker-compose.yml` se mantiene como compose independiente de la capa frontend.
-- Se retiro el README de la raiz de `deployment`.
+- El README se ubico en la raiz de `deployment` por instruccion explicita posterior.
 
 ## Validaciones
 
-- `docker compose -f deployment/frontend/docker-compose.yml config`.
-- Revision de estructura: la raiz de `deployment` contiene solo `backend`, `database` y `frontend`.
+- `docker compose config --quiet` desde `deployment/frontend`.
+- Revision de estructura: la raiz de `deployment` contiene `README.md`, `backend`, `database` y `frontend`.
 
 ## Seguridad
 

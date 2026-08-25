@@ -73,8 +73,8 @@ Impacto: no rompe ejecucion, pero no representa ambientes reales.
 Cumple parcialmente:
 
 - Frontend y gateway estan separados.
-- El gateway expone `/api` hacia `backend:8080`.
-- Backend se conecta a `database:5432/users_db`.
+- El gateway expone `/api` usando variables de la capa frontend.
+- Backend se conecta a la DB usando variables de la capa backend.
 - La DB no publica puertos y vive en red interna.
 
 Riesgos pendientes:

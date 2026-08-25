@@ -1,6 +1,6 @@
 param(
     [string]$ContainerName = "Compensar-Desafio1-db",
-    [string]$DatabaseName = "users_db",
+    [string]$DatabaseName = $env:APP_DATABASE_NAME,
     [string]$DatabaseUser = $env:POSTGRES_USER,
     [string]$SqlFile = ".\deployment\database\user_manager_db\02_create_admin_user.sql",
     [string]$AdminUsername = "admin",
@@ -15,6 +15,10 @@ param(
 
 if ([string]::IsNullOrWhiteSpace($DatabaseUser)) {
     throw "DatabaseUser is required. Pass -DatabaseUser or set POSTGRES_USER."
+}
+
+if ([string]::IsNullOrWhiteSpace($DatabaseName)) {
+    throw "DatabaseName is required. Pass -DatabaseName or set APP_DATABASE_NAME."
 }
 
 if ([string]::IsNullOrWhiteSpace($AdminPasswordHash)) {

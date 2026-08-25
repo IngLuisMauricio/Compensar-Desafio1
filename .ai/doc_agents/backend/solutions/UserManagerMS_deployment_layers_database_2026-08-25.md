@@ -2,22 +2,25 @@
 
 ## Alcance
 
-Se corrigio el despliegue para respetar el nombre original de la base de datos y mantener la raiz de `deployment` solo con las carpetas de capa.
+Se corrigio el despliegue para respetar el nombre original de la base de datos y mantener la raiz de `deployment` con las carpetas de capa y el README de despliegue.
 
 ## Ajustes realizados
 
-- `deployment/database/docker-compose.yml` fija `POSTGRES_DB: users_db`.
-- `deployment/backend/docker-compose.yml` fija `SPRING_DATASOURCE_URL` hacia `jdbc:postgresql://database:5432/users_db`.
-- `deployment/database/scripts/create_admin_user.ps1` usa `users_db` como base de datos por defecto.
-- `deployment/database/.env.example` y `deployment/backend/.env.example` reemplazan el `.env.example` raiz.
+- `deployment/database/docker-compose.yml` ya no usa Dockerfile; usa directamente la imagen `postgres:16`.
+- `deployment/database/docker-compose.yml` monta `00_create_db.sql` y `01_create_schema.sql` en `/docker-entrypoint-initdb.d`.
+- `deployment/database/user_manager_db/00_create_db.sql` crea la DB con variables inyectadas desde `.env`.
+- `deployment/database/user_manager_db/01_create_schema.sql` se conecta a la DB usando variable inyectada desde `.env`.
+- `deployment/backend/docker-compose.yml` lee las llaves de conexion desde `.env`.
+- `deployment/database/scripts/create_admin_user.ps1` usa variables de entorno para resolver la conexion a DB.
+- `deployment/database/.env.example` y `deployment/backend/.env.example` documentan las variables requeridas por capa.
 - Se eliminaron archivos y carpetas fuera de las capas permitidas en `deployment`.
 
 ## Validaciones
 
-- `docker compose -f deployment/database/docker-compose.yml config` con variables dummy temporales.
-- `docker compose -f deployment/backend/docker-compose.yml config` con variables dummy temporales.
+- `docker compose config --quiet` desde `deployment/database`.
+- `docker compose config --quiet` desde `deployment/backend`.
 
-Resultado: configuraciones validas y nombre de DB conservado como `users_db`.
+Resultado: configuraciones validas y valores sensibles/conexiones fuera de archivos versionados.
 
 ## Seguridad
 

@@ -29,7 +29,7 @@ Se refactorizo el backend y el despliegue para atender los hallazgos de auditori
   - Tests: 6 ejecutados, 0 fallos, 0 errores.
   - JaCoCo: `All coverage checks have been met`.
   - Cobertura de lineas calculada desde `jacoco.csv`: 90.74%.
-- `docker compose -f deployment/database/docker-compose.yml config` y `docker compose -f deployment/backend/docker-compose.yml config` con variables dummy temporales.
+- `docker compose config --quiet` desde las carpetas `deployment/database` y `deployment/backend`.
   - Resultado: configuracion valida; DB solo en `internal_db_net`.
 
 ## Notas

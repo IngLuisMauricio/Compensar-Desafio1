@@ -7,10 +7,10 @@ Configuracion de despliegue Docker para el desafio Compensar con capas separadas
 ## Cambios implementados
 
 - Se eliminaron archivos ejecutables de la raiz de `deployment`; cada capa mantiene su propio compose.
-- Se mantuvo un Dockerfile por capa:
+- Se mantuvo Dockerfile solo en capas aplicativas:
   - Backend: `deployment/backend/Dockerfile`
   - Frontend: `deployment/frontend/Dockerfile`
-  - Database: `deployment/database/Dockerfile`
+- Database usa imagen oficial `postgres:16` sin Dockerfile.
 - Se agregaron compose por capa:
   - Backend: `deployment/backend/docker-compose.yml`
   - Frontend: `deployment/frontend/docker-compose.yml`
@@ -30,16 +30,16 @@ Configuracion de despliegue Docker para el desafio Compensar con capas separadas
 
 ## Puertos publicados
 
-- Frontend: `http://localhost:4200`
-- API por gateway frontend: `http://localhost:4200/api`
+- Frontend: definido por variables de la capa frontend.
+- API por gateway frontend: definida por variables de la capa frontend.
 - Backend: sin puerto host publicado.
 - Database: sin puerto host publicado.
 
 ## Validaciones ejecutadas
 
-- `docker compose -f deployment/database/docker-compose.yml config`
-- `docker compose -f deployment/backend/docker-compose.yml config`
-- `docker compose -f deployment/frontend/docker-compose.yml config`
+- `docker compose config --quiet` desde `deployment/database`
+- `docker compose config --quiet` desde `deployment/backend`
+- `docker compose config --quiet` desde `deployment/frontend`
 - Las validaciones finales de esta topologia se ejecutan en el ajuste de deployment posterior.
 
 ## Resultado

@@ -6,16 +6,15 @@ Se ajusto la configuracion Nginx del frontend para que el gateway viva dentro de
 
 ## Ajustes realizados
 
-- `deployment/frontend/nginx.conf` cambio el proxy de `/api/` hacia `http://backend:8080/api/`.
+- `deployment/frontend/nginx.conf` usa la variable `BACKEND_PROXY_URL` para resolver el proxy de API.
 - `frontend/src/environments/environment.development.ts` cambio a `/api` para no depender de un puerto gateway eliminado.
 - `deployment/frontend/docker-compose.yml` permite ejecutar la capa frontend de forma independiente.
 - Se agrego `deployment/frontend/docker-compose.yml` para ejecutar la capa frontend de forma independiente, conectada a la red externa `compensar-desafio1_frontend_net`.
-- Se agrego `deployment/frontend/README.md` con la exposicion de servicios y los comandos de ejecucion por capas.
+- Se agrego `deployment/README.md` con la exposicion de servicios y los comandos de ejecucion por capas.
 
 ## Validaciones
 
-- `docker compose -f deployment/frontend/docker-compose.yml config`.
-- `docker compose -f deployment/frontend/docker-compose.yml build`.
+- `docker compose config --quiet` desde `deployment/frontend`.
 - `npm run lint`.
 - `npm test`.
 - `npm run build`.

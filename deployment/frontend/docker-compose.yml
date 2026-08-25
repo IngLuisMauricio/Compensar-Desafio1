@@ -7,8 +7,12 @@ services:
       dockerfile: deployment/frontend/Dockerfile
     image: compensar/desafio1-frontend:latest
     container_name: Compensar-Desafio1-front
+    env_file:
+      - .env
+    environment:
+      BACKEND_PROXY_URL: ${BACKEND_PROXY_URL:?}
     ports:
-      - "4200:80"
+      - "${FRONTEND_HTTP_PORT:?}:80"
     networks:
       - frontend_net
 
