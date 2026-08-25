@@ -1,0 +1,20 @@
+package com.compensar.usermanager.modules.basic_tables.presentation.controllers.mappers;
+
+import com.compensar.usermanager.modules.basic_tables.domain.models.BasicRecord;
+import com.compensar.usermanager.modules.basic_tables.domain.models.Workday;
+import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.BasicRecordRequest;
+import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.WorkdayRequest;
+
+public class BasicTablesPresentationMappers {
+
+    private BasicTablesPresentationMappers() {
+    }
+
+    public static BasicRecord to_model_domain(BasicRecordRequest request) {
+        return new BasicRecord(null, request.name());
+    }
+
+    public static Workday to_model_domain(WorkdayRequest request) {
+        return new Workday(null, request.start_hour(), request.end_hour());
+    }
+}
