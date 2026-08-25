@@ -5,7 +5,6 @@ import java.time.OffsetDateTime;
 public record UserSession(
         Integer id,
         String username,
-        String password_hash,
         Integer id_user,
         String token,
         Boolean active,

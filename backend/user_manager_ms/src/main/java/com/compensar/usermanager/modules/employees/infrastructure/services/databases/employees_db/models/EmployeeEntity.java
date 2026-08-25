@@ -18,6 +18,8 @@ public class EmployeeEntity {
     private Integer idUser;
     @Column(name = "id_area")
     private Integer idArea;
+    @Column(name = "id_workday")
+    private Integer idWorkday;
 
     public Integer getId() {
         return id;
@@ -41,5 +43,13 @@ public class EmployeeEntity {
 
     public void setIdArea(Integer idArea) {
         this.idArea = idArea;
+    }
+
+    public Integer getIdWorkday() {
+        return idWorkday;
+    }
+
+    public void setIdWorkday(Integer idWorkday) {
+        this.idWorkday = idWorkday;
     }
 }

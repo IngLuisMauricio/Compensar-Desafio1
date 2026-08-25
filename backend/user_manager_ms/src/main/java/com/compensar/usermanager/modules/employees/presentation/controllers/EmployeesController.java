@@ -2,11 +2,11 @@ package com.compensar.usermanager.modules.employees.presentation.controllers;
 
 import com.compensar.usermanager.config.responses.Response;
 import com.compensar.usermanager.modules.employees.application.uses_cases.EmployeesUsesCases;
-import com.compensar.usermanager.modules.employees.domain.models.Employee;
-import com.compensar.usermanager.modules.employees.domain.models.User;
 import com.compensar.usermanager.modules.employees.presentation.controllers.mappers.EmployeesPresentationMappers;
 import com.compensar.usermanager.modules.employees.presentation.controllers.types.EmployeeRequest;
+import com.compensar.usermanager.modules.employees.presentation.controllers.types.EmployeeResponse;
 import com.compensar.usermanager.modules.employees.presentation.controllers.types.UserRequest;
+import com.compensar.usermanager.modules.employees.presentation.controllers.types.UserResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,23 +29,25 @@ public class EmployeesController {
     }
 
     @GetMapping("/users")
-    public Response<List<User>> get_users() {
-        return Response.ok(uses_cases.get.exec_users());
+    public Response<List<UserResponse>> get_users() {
+        return Response.ok(uses_cases.get.exec_users().stream().map(EmployeesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/users/{document}")
-    public Response<User> get_user(@PathVariable Integer document) {
-        return Response.ok(uses_cases.get.exec_user(document));
+    public Response<UserResponse> get_user(@PathVariable Integer document) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(uses_cases.get.exec_user(document)));
     }
 
     @PostMapping("/users")
-    public Response<User> create_user(@Valid @RequestBody UserRequest request) {
-        return Response.ok(uses_cases.create.exec_user(EmployeesPresentationMappers.to_model_domain(request)));
+    public Response<UserResponse> create_user(@Valid @RequestBody UserRequest request) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_user(EmployeesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/users/{document}")
-    public Response<User> update_user(@PathVariable Integer document, @Valid @RequestBody UserRequest request) {
-        return Response.ok(uses_cases.update.exec_user(document, EmployeesPresentationMappers.to_model_domain(request)));
+    public Response<UserResponse> update_user(@PathVariable Integer document, @Valid @RequestBody UserRequest request) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_user(document, EmployeesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/users/{document}")
@@ -55,23 +57,25 @@ public class EmployeesController {
     }
 
     @GetMapping("/employees")
-    public Response<List<Employee>> get_employees() {
-        return Response.ok(uses_cases.get.exec_employees());
+    public Response<List<EmployeeResponse>> get_employees() {
+        return Response.ok(uses_cases.get.exec_employees().stream().map(EmployeesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/employees/{id}")
-    public Response<Employee> get_employee(@PathVariable Integer id) {
-        return Response.ok(uses_cases.get.exec_employee(id));
+    public Response<EmployeeResponse> get_employee(@PathVariable Integer id) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(uses_cases.get.exec_employee(id)));
     }
 
     @PostMapping("/employees")
-    public Response<Employee> create_employee(@Valid @RequestBody EmployeeRequest request) {
-        return Response.ok(uses_cases.create.exec_employee(EmployeesPresentationMappers.to_model_domain(request)));
+    public Response<EmployeeResponse> create_employee(@Valid @RequestBody EmployeeRequest request) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_employee(EmployeesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/employees/{id}")
-    public Response<Employee> update_employee(@PathVariable Integer id, @Valid @RequestBody EmployeeRequest request) {
-        return Response.ok(uses_cases.update.exec_employee(id, EmployeesPresentationMappers.to_model_domain(request)));
+    public Response<EmployeeResponse> update_employee(@PathVariable Integer id, @Valid @RequestBody EmployeeRequest request) {
+        return Response.ok(EmployeesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_employee(id, EmployeesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/employees/{id}")

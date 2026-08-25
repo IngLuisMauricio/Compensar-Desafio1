@@ -2,8 +2,8 @@ package com.compensar.usermanager.modules.auth.presentation.controllers;
 
 import com.compensar.usermanager.config.responses.Response;
 import com.compensar.usermanager.modules.auth.application.uses_cases.AuthUsesCases;
-import com.compensar.usermanager.modules.auth.domain.models.AuthToken;
-import com.compensar.usermanager.modules.auth.domain.models.UserSession;
+import com.compensar.usermanager.modules.auth.presentation.controllers.mappers.AuthPresentationMappers;
+import com.compensar.usermanager.modules.auth.presentation.controllers.types.LoginResponse;
 import com.compensar.usermanager.modules.auth.presentation.controllers.types.LoginRequest;
 import com.compensar.usermanager.modules.auth.presentation.controllers.types.TokenValidationResponse;
 import com.compensar.usermanager.modules.auth.presentation.controllers.types.UserSessionRequest;
@@ -32,8 +32,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Response<AuthToken> login(@Valid @RequestBody LoginRequest request) {
-        return Response.ok(uses_cases.login.exec(request.username(), request.password()));
+    public Response<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        return Response.ok(AuthPresentationMappers.to_entity_response(uses_cases.login.exec(request.username(), request.password())));
     }
 
     @PostMapping("/logout")
@@ -49,22 +49,23 @@ public class AuthController {
 
     @GetMapping("/sessions")
     public Response<List<UserSessionResponse>> get_sessions() {
-        return Response.ok(uses_cases.sessions.exec_all().stream().map(this::to_response).toList());
+        return Response.ok(uses_cases.sessions.exec_all().stream().map(AuthPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/sessions/{id}")
     public Response<UserSessionResponse> get_session(@PathVariable Integer id) {
-        return Response.ok(to_response(uses_cases.sessions.exec_by_id(id)));
+        return Response.ok(AuthPresentationMappers.to_entity_response(uses_cases.sessions.exec_by_id(id)));
     }
 
     @PostMapping("/sessions")
     public Response<UserSessionResponse> create_session(@Valid @RequestBody UserSessionRequest request) {
-        return Response.ok(to_response(uses_cases.sessions.exec_create(request.username(), request.password(), request.id_user())));
+        return Response.ok(AuthPresentationMappers.to_entity_response(
+                uses_cases.sessions.exec_create(request.username(), request.password(), request.id_user())));
     }
 
     @PutMapping("/sessions/{id}")
     public Response<UserSessionResponse> update_session(@PathVariable Integer id, @Valid @RequestBody UserSessionRequest request) {
-        return Response.ok(to_response(uses_cases.sessions.exec_update(
+        return Response.ok(AuthPresentationMappers.to_entity_response(uses_cases.sessions.exec_update(
                 id,
                 request.username(),
                 request.password(),
@@ -78,12 +79,4 @@ public class AuthController {
         return Response.ok(null);
     }
 
-    private UserSessionResponse to_response(UserSession session) {
-        return new UserSessionResponse(
-                session.id(),
-                session.username(),
-                session.id_user(),
-                session.active(),
-                session.expires_at());
-    }
 }

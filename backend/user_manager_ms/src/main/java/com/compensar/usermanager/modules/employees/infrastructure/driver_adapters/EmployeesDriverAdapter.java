@@ -81,6 +81,7 @@ public class EmployeesDriverAdapter implements EmployeesGateway {
         EmployeeEntity entity = employee_repository.findById(id).orElseThrow(() -> new RecordNotFound("Employee not found"));
         entity.setIdUser(employee.id_user());
         entity.setIdArea(employee.id_area());
+        entity.setIdWorkday(employee.id_workday());
         return EmployeesMapper.to_model_domain(employee_repository.save(entity));
     }
 

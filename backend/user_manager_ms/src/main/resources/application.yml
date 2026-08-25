@@ -5,9 +5,9 @@ spring:
   application:
     name: user_manager_ms
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/users_db}
-    username: ${SPRING_DATASOURCE_USERNAME:root}
-    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -15,5 +15,5 @@ spring:
 
 security:
   jwt:
-    secret: "${JWT_SECRET:0123456789012345678901234567890123456789012345678901234567890123}"
+    secret: "${JWT_SECRET}"
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}

@@ -2,11 +2,11 @@ package com.compensar.usermanager.modules.basic_tables.presentation.controllers;
 
 import com.compensar.usermanager.config.responses.Response;
 import com.compensar.usermanager.modules.basic_tables.application.uses_cases.BasicTablesUsesCases;
-import com.compensar.usermanager.modules.basic_tables.domain.models.BasicRecord;
-import com.compensar.usermanager.modules.basic_tables.domain.models.Workday;
 import com.compensar.usermanager.modules.basic_tables.presentation.controllers.mappers.BasicTablesPresentationMappers;
 import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.BasicRecordRequest;
+import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.BasicRecordResponse;
 import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.WorkdayRequest;
+import com.compensar.usermanager.modules.basic_tables.presentation.controllers.types.WorkdayResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,23 +29,25 @@ public class BasicTablesController {
     }
 
     @GetMapping("/areas")
-    public Response<List<BasicRecord>> get_areas() {
-        return Response.ok(uses_cases.get.exec_areas());
+    public Response<List<BasicRecordResponse>> get_areas() {
+        return Response.ok(uses_cases.get.exec_areas().stream().map(BasicTablesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/areas/{id}")
-    public Response<BasicRecord> get_area(@PathVariable Integer id) {
-        return Response.ok(uses_cases.get.exec_area(id));
+    public Response<BasicRecordResponse> get_area(@PathVariable Integer id) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(uses_cases.get.exec_area(id)));
     }
 
     @PostMapping("/areas")
-    public Response<BasicRecord> create_area(@Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.create.exec_area(BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> create_area(@Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_area(BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/areas/{id}")
-    public Response<BasicRecord> update_area(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.update.exec_area(id, BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> update_area(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_area(id, BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/areas/{id}")
@@ -55,23 +57,25 @@ public class BasicTablesController {
     }
 
     @GetMapping("/roles")
-    public Response<List<BasicRecord>> get_roles() {
-        return Response.ok(uses_cases.get.exec_roles());
+    public Response<List<BasicRecordResponse>> get_roles() {
+        return Response.ok(uses_cases.get.exec_roles().stream().map(BasicTablesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/roles/{id}")
-    public Response<BasicRecord> get_rol(@PathVariable Integer id) {
-        return Response.ok(uses_cases.get.exec_rol(id));
+    public Response<BasicRecordResponse> get_rol(@PathVariable Integer id) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(uses_cases.get.exec_rol(id)));
     }
 
     @PostMapping("/roles")
-    public Response<BasicRecord> create_rol(@Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.create.exec_rol(BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> create_rol(@Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_rol(BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/roles/{id}")
-    public Response<BasicRecord> update_rol(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.update.exec_rol(id, BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> update_rol(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_rol(id, BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/roles/{id}")
@@ -81,23 +85,25 @@ public class BasicTablesController {
     }
 
     @GetMapping("/document-types")
-    public Response<List<BasicRecord>> get_document_types() {
-        return Response.ok(uses_cases.get.exec_document_types());
+    public Response<List<BasicRecordResponse>> get_document_types() {
+        return Response.ok(uses_cases.get.exec_document_types().stream().map(BasicTablesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/document-types/{id}")
-    public Response<BasicRecord> get_document_type(@PathVariable Integer id) {
-        return Response.ok(uses_cases.get.exec_document_type(id));
+    public Response<BasicRecordResponse> get_document_type(@PathVariable Integer id) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(uses_cases.get.exec_document_type(id)));
     }
 
     @PostMapping("/document-types")
-    public Response<BasicRecord> create_document_type(@Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.create.exec_document_type(BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> create_document_type(@Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_document_type(BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/document-types/{id}")
-    public Response<BasicRecord> update_document_type(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
-        return Response.ok(uses_cases.update.exec_document_type(id, BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<BasicRecordResponse> update_document_type(@PathVariable Integer id, @Valid @RequestBody BasicRecordRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_document_type(id, BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/document-types/{id}")
@@ -107,23 +113,25 @@ public class BasicTablesController {
     }
 
     @GetMapping("/workdays")
-    public Response<List<Workday>> get_workdays() {
-        return Response.ok(uses_cases.get.exec_workdays());
+    public Response<List<WorkdayResponse>> get_workdays() {
+        return Response.ok(uses_cases.get.exec_workdays().stream().map(BasicTablesPresentationMappers::to_entity_response).toList());
     }
 
     @GetMapping("/workdays/{id}")
-    public Response<Workday> get_workday(@PathVariable Integer id) {
-        return Response.ok(uses_cases.get.exec_workday(id));
+    public Response<WorkdayResponse> get_workday(@PathVariable Integer id) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(uses_cases.get.exec_workday(id)));
     }
 
     @PostMapping("/workdays")
-    public Response<Workday> create_workday(@Valid @RequestBody WorkdayRequest request) {
-        return Response.ok(uses_cases.create.exec_workday(BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<WorkdayResponse> create_workday(@Valid @RequestBody WorkdayRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.create.exec_workday(BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @PutMapping("/workdays/{id}")
-    public Response<Workday> update_workday(@PathVariable Integer id, @Valid @RequestBody WorkdayRequest request) {
-        return Response.ok(uses_cases.update.exec_workday(id, BasicTablesPresentationMappers.to_model_domain(request)));
+    public Response<WorkdayResponse> update_workday(@PathVariable Integer id, @Valid @RequestBody WorkdayRequest request) {
+        return Response.ok(BasicTablesPresentationMappers.to_entity_response(
+                uses_cases.update.exec_workday(id, BasicTablesPresentationMappers.to_model_domain(request))));
     }
 
     @DeleteMapping("/workdays/{id}")

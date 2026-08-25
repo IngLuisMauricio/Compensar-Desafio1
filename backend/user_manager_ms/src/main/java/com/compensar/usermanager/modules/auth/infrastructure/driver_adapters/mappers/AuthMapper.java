@@ -12,7 +12,6 @@ public class AuthMapper {
         return new UserSession(
                 entity.getId(),
                 entity.getUsername(),
-                entity.getPasswordHash(),
                 entity.getIdUser(),
                 entity.getToken(),
                 entity.getActive(),

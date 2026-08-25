@@ -12,14 +12,17 @@ import com.compensar.usermanager.modules.auth.infrastructure.services.databases.
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.models.AreaEntity;
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.models.DocumentTypeEntity;
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.models.RolEntity;
+import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.models.WorkdayEntity;
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.repositories.AreaRepositoryDB;
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.repositories.DocumentTypeRepositoryDB;
 import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.repositories.RolRepositoryDB;
+import com.compensar.usermanager.modules.basic_tables.infrastructure.services.databases.basic_tables_db.repositories.WorkdayRepositoryDB;
 import com.compensar.usermanager.modules.employees.infrastructure.services.databases.employees_db.models.UserEntity;
 import com.compensar.usermanager.modules.employees.infrastructure.services.databases.employees_db.repositories.EmployeeRepositoryDB;
 import com.compensar.usermanager.modules.employees.infrastructure.services.databases.employees_db.repositories.UserRepositoryDB;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +53,8 @@ class UserManagerApplicationTests {
     @Autowired
     private DocumentTypeRepositoryDB document_type_repository;
     @Autowired
+    private WorkdayRepositoryDB workday_repository;
+    @Autowired
     private UserRepositoryDB user_repository;
     @Autowired
     private EmployeeRepositoryDB employee_repository;
@@ -60,6 +65,7 @@ class UserManagerApplicationTests {
     private Integer area_id;
     private Integer rol_id;
     private Integer document_type_id;
+    private Integer workday_id;
 
     @BeforeEach
     void set_up() throws Exception {
@@ -69,6 +75,7 @@ class UserManagerApplicationTests {
         area_repository.deleteAll();
         rol_repository.deleteAll();
         document_type_repository.deleteAll();
+        workday_repository.deleteAll();
 
         AreaEntity area = new AreaEntity();
         area.setName("Technology");
@@ -81,6 +88,11 @@ class UserManagerApplicationTests {
         DocumentTypeEntity document_type = new DocumentTypeEntity();
         document_type.setName("CC");
         document_type_id = document_type_repository.save(document_type).getId();
+
+        WorkdayEntity workday = new WorkdayEntity();
+        workday.setStartHour(LocalTime.of(8, 0));
+        workday.setEndHour(LocalTime.of(17, 0));
+        workday_id = workday_repository.save(workday).getId();
 
         UserEntity user = new UserEntity();
         user.setDocument(1001);
@@ -189,15 +201,17 @@ class UserManagerApplicationTests {
         MvcResult employee = mock_mvc.perform(post("/api/employees")
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"id_user\":" + user_json.at("/data/document").asInt() + ",\"id_area\":" + area_id + "}"))
+                        .content(employee_payload(user_json.at("/data/document").asInt())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.id_user").value(1002))
+                .andExpect(jsonPath("$.data.id_workday").value(workday_id))
                 .andReturn();
         int employee_id = object_mapper.readTree(employee.getResponse().getContentAsString()).at("/data/id").asInt();
 
         mock_mvc.perform(get("/api/employees/" + employee_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.id_area").value(area_id));
+                .andExpect(jsonPath("$.data.id_area").value(area_id))
+                .andExpect(jsonPath("$.data.id_workday").value(workday_id));
 
         mock_mvc.perform(delete("/api/employees/" + employee_id).header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk());
@@ -293,7 +307,7 @@ class UserManagerApplicationTests {
         MvcResult employee = mock_mvc.perform(post("/api/employees")
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"id_user\":1001,\"id_area\":" + area_id + "}"))
+                        .content(employee_payload(1001)))
                 .andExpect(status().isOk())
                 .andReturn();
         int employee_id = object_mapper.readTree(employee.getResponse().getContentAsString()).at("/data/id").asInt();
@@ -305,9 +319,10 @@ class UserManagerApplicationTests {
         mock_mvc.perform(put("/api/employees/" + employee_id)
                         .header(HttpHeaders.AUTHORIZATION, bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"id_user\":1001,\"id_area\":" + area_id + "}"))
+                        .content(employee_payload(1001)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.id").value(employee_id));
+                .andExpect(jsonPath("$.data.id").value(employee_id))
+                .andExpect(jsonPath("$.data.id_workday").value(workday_id));
 
         mock_mvc.perform(get("/api/auth/sessions").header(HttpHeaders.AUTHORIZATION, bearer()))
                 .andExpect(status().isOk())
@@ -365,5 +380,15 @@ class UserManagerApplicationTests {
                   "id_role": %d
                 }
                 """.formatted(document, first_name, first_name.toLowerCase(), document_type_id, rol_id);
+    }
+
+    private String employee_payload(Integer document) {
+        return """
+                {
+                  "id_user": %d,
+                  "id_area": %d,
+                  "id_workday": %d
+                }
+                """.formatted(document, area_id, workday_id);
     }
 }

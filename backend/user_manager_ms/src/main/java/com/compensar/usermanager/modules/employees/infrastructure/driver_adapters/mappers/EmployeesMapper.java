@@ -36,7 +36,7 @@ public class EmployeesMapper {
     }
 
     public static Employee to_model_domain(EmployeeEntity entity) {
-        return new Employee(entity.getId(), entity.getIdUser(), entity.getIdArea());
+        return new Employee(entity.getId(), entity.getIdUser(), entity.getIdArea(), entity.getIdWorkday());
     }
 
     public static EmployeeEntity to_employee_entity(Employee employee) {
@@ -44,6 +44,7 @@ public class EmployeesMapper {
         entity.setId(employee.id());
         entity.setIdUser(employee.id_user());
         entity.setIdArea(employee.id_area());
+        entity.setIdWorkday(employee.id_workday());
         return entity;
     }
 }
