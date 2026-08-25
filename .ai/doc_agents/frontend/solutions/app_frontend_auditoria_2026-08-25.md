@@ -65,12 +65,12 @@ Impacto: no es ideal para accesibilidad ni consistencia visual. Deberia usarse u
 Cumple parcialmente:
 
 - Produccion usa `userManagerApiUrl: '/api'`.
-- Nginx frontend envia `/api/` al gateway.
-- El gateway se comunica con backend y no con DB.
+- Nginx frontend enruta las peticiones API al backend usando variables locales ignoradas por Git.
+- El frontend se comunica con backend y no con DB.
 
 Riesgos pendientes:
 
-- Hallazgo historico resuelto en ajuste posterior: desarrollo apuntaba directo a `http://localhost:8090/api`; la configuracion vigente usa `/api` y el proxy Nginx del contenedor frontend.
+- Hallazgo historico resuelto en ajuste posterior: desarrollo apuntaba a un gateway local removido; la configuracion vigente usa variables locales ignoradas por Git y el proxy Nginx del contenedor frontend.
 - El contrato frontend/backend de empleado no permite representar jornada laboral.
 
 ## Validaciones ejecutadas

@@ -40,12 +40,12 @@ Estado actual del proyecto frente al Desafio 1:
 - Relacion empleado-jornada laboral: implementada mediante `employee.id_workday`.
 - Clean Architecture / DDD: implementada mediante arquitectura hexagonal modular con capas `presentation`, `application`, `domain` e `infrastructure`.
 - Persistencia: PostgreSQL con scripts en `deployment/database/user_manager_db`.
-- Contenedores: Dockerfiles independientes para DB, backend y frontend; el gateway Nginx se despliega dentro del contenedor del frontend.
+- Contenedores: Dockerfiles para backend y frontend; database usa la imagen oficial de PostgreSQL y scripts de inicializacion.
 
 Ruta de accion para mantener cumplimiento:
 
 1. Mantener los contratos HTTP separados de dominio mediante DTOs y mappers.
 2. No versionar secretos ni valores reales de conexion; usar las plantillas por capa en `deployment/database/.env.example` y `deployment/backend/.env.example`.
-3. Mantener la DB privada detras de `internal_db_net`, exponiendo la API por el gateway Nginx embebido en el contenedor frontend.
+3. Mantener la DB privada detras de `internal_db_net`, exponiendo la API por el proxy Nginx embebido en el contenedor frontend.
 4. Ejecutar `mvn verify`, `npm run lint`, `npm test` y `npm run build` antes de entregar cambios.
 5. Actualizar `backend/user_manager_ms/docs/endpoints.md` y `.ai/doc_agents/**/solutions` por cada cambio contractual.

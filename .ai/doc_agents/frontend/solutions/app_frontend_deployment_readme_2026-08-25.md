@@ -6,7 +6,7 @@ Se movio la documentacion de despliegue a la raiz de `deployment`, por instrucci
 
 ## Ajustes realizados
 
-- `deployment/frontend/README.md` se movio a `deployment/README.md`.
+- La documentacion de despliegue quedo centralizada en `deployment/README.md`.
 - El README conserva los comandos simples por capa: `docker compose up -d --build`.
 - Se actualizo la trazabilidad para evitar referencias a la ubicacion anterior.
 

@@ -4,7 +4,7 @@ param(
     [string]$DatabaseUser = $env:POSTGRES_USER,
     [string]$SqlFile = ".\deployment\database\user_manager_db\02_create_admin_user.sql",
     [string]$AdminUsername = "admin",
-    [string]$AdminPasswordHash = $env:ADMIN_PASSWORD_HASH,
+    [string]$AdminPasswordHash = '$2a$10$x76epPJd4.UKCSUQLRiZrO7LOv0QaVV8N2OqHAh9n2Cyx/oyt1Bh2',
     [int]$AdminDocument = 999999999,
     [string]$AdminFirstName = "Admin",
     [string]$AdminLastName = "Compensar",

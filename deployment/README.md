@@ -63,6 +63,8 @@ Variables requeridas en el archivo local:
 - `FRONTEND_HTTP_PORT`
 - `BACKEND_PROXY_URL`
 
+`BACKEND_PROXY_URL` debe apuntar al origen del backend. No debe incluir el prefijo `/api`, porque Nginx conserva la ruta original de cada peticion.
+
 ## Ejecucion
 
 Desde la raiz del repositorio:

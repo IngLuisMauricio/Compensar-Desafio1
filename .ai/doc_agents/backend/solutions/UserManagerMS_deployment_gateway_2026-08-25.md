@@ -8,7 +8,7 @@ Se ajusto el despliegue para que el gateway Nginx no sea un contenedor independi
 
 - `deployment/backend/Dockerfile` vuelve a construir una imagen Java/Spring Boot sin Nginx.
 - Se elimino `deployment/backend/entrypoint.sh`, ya que el backend inicia solo con `java -jar`.
-- Se elimino la carpeta `deployment/gateway`, porque no existe capa gateway independiente.
+- Se elimino la configuracion de gateway como capa separada; el proxy HTTP pertenece al contenedor frontend.
 - Cada capa mantiene su propio `docker-compose.yml`; no hay compose en la raiz de `deployment`.
 - El servicio `backend` expone solo el puerto interno `8080` para la red `frontend_net` y mantiene acceso a `internal_db_net`.
 - La DB sigue aislada en `internal_db_net` sin exposicion externa.
@@ -28,4 +28,4 @@ Resultado: configuracion valida, imagenes construidas y backend con `BUILD SUCCE
 ## Notas
 
 - No se escribieron secretos ni valores reales de conexion en archivos.
-- Las variables usadas en validacion deben ser placeholders temporales de la sesion.
+- Las variables usadas en validacion deben ser valores temporales de sesion, nunca versionados.

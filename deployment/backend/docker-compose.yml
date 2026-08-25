@@ -18,6 +18,7 @@ services:
       JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:?}
     expose:
       - "8080"
+    restart: unless-stopped
     networks:
       - frontend_net
       - internal_db_net

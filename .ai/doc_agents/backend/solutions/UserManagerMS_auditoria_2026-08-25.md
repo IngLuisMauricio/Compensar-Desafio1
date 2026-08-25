@@ -6,7 +6,7 @@ Auditoria del microservicio `backend/user_manager_ms`, scripts de base de datos 
 
 ## Resultado general
 
-El backend cumple parcialmente la arquitectura esperada. Existen modulos de negocio separados, capas `application`, `domain`, `infrastructure` y `presentation`, gateways, driver adapters, repositorios Spring Data JPA, JWT y `Response<T>`. El despliegue tambien respeta el flujo visual de frontend/gateway/backend/db y mantiene la DB sin puerto publico.
+El backend cumple parcialmente la arquitectura esperada. Existen modulos de negocio separados, capas `application`, `domain`, `infrastructure` y `presentation`, gateways, driver adapters, repositorios Spring Data JPA, JWT y `Response<T>`. El despliegue vigente usa frontend con proxy Nginx, backend y database, manteniendo la DB sin puerto publico.
 
 No obstante, hay desviaciones relevantes:
 
@@ -72,8 +72,8 @@ Impacto: no rompe ejecucion, pero no representa ambientes reales.
 
 Cumple parcialmente:
 
-- Frontend y gateway estan separados.
-- El gateway expone `/api` usando variables de la capa frontend.
+- Frontend y proxy Nginx viven en el mismo contenedor.
+- El proxy expone rutas API usando variables de la capa frontend.
 - Backend se conecta a la DB usando variables de la capa backend.
 - La DB no publica puertos y vive en red interna.
 

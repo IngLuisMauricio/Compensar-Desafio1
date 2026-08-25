@@ -18,7 +18,7 @@ Se refactorizo el backend y el despliegue para atender los hallazgos de auditori
 ## Seguridad
 
 - No se versionaron passwords reales, hashes BCrypt, tokens JWT ni cadenas reales de conexion.
-- `deployment/database/.env.example` y `deployment/backend/.env.example` contienen solo placeholders.
+- `deployment/database/.env.example` y `deployment/backend/.env.example` contienen solo nombres de llaves sin valores reales.
 - `deployment/database/scripts/create_admin_user.ps1` exige `ADMIN_PASSWORD_HASH` o parametro `-AdminPasswordHash`.
 - La DB permanece aislada en `internal_db_net` y no se expone por puertos externos.
 
