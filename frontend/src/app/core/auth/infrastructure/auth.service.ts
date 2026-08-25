@@ -6,6 +6,8 @@ import { ApiResponse, unwrapData } from '../../../shared/models/api-response';
 import { ApiUrlService } from '../../../shared/services/api-url.service';
 import { SessionService } from '../../../shared/services/session.service';
 import { LoginCredentials, LoginResult } from '../domain/auth.models';
+import { LoginResultApi } from './auth.dtos';
+import { mapLoginResultApi } from './auth.mapper';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -14,8 +16,8 @@ export class AuthService {
   private readonly session = inject(SessionService);
 
   login(credentials: LoginCredentials): Observable<LoginResult> {
-    return this.http.post<ApiResponse<LoginResult> | LoginResult>(this.apiUrl.url('/auth/login'), credentials).pipe(
-      map((response) => unwrapData(response)),
+    return this.http.post<ApiResponse<LoginResultApi> | LoginResultApi>(this.apiUrl.url('/auth/login'), credentials).pipe(
+      map((response) => mapLoginResultApi(unwrapData(response))),
       tap((result) => this.session.saveToken(result.token))
     );
   }

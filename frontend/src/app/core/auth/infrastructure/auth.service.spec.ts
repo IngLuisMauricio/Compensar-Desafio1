@@ -31,12 +31,13 @@ describe('AuthService', () => {
   });
 
   it('logs in and stores token', (done) => {
-    http.post.mockReturnValue(of({ data: { token: 'jwt', token_type: 'Bearer' } }));
+    http.post.mockReturnValue(of({ data: { token: 'jwt', token_type: 'Bearer', expires_in_minutes: null } }));
 
     TestBed.inject(AuthService).login({ username: 'mauro', password: 'Password123' }).subscribe((result) => {
       expect(http.post).toHaveBeenCalledWith('/api/auth/login', { username: 'mauro', password: 'Password123' });
       expect(session.saveToken).toHaveBeenCalledWith('jwt');
       expect(result.token).toBe('jwt');
+      expect(result.expires_in_minutes).toBe(0);
       done();
     });
   });

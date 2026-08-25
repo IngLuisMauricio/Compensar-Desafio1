@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 
 import { CkButton } from '../../../shared/ui/atoms/ck-button/ck-button';
 import { CkField } from '../../../shared/ui/atoms/ck-field/ck-field';
-import { AuthService } from '../infrastructure/auth.service';
+import { AuthFacade } from '../application/auth.facade';
 
 @Component({
   selector: 'app-login-page',
@@ -15,7 +15,7 @@ import { AuthService } from '../infrastructure/auth.service';
 })
 export class LoginPage {
   private readonly formBuilder = inject(FormBuilder);
-  private readonly authService = inject(AuthService);
+  private readonly authService = inject(AuthFacade);
   private readonly router = inject(Router);
 
   protected readonly loading = signal(false);

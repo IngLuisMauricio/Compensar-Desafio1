@@ -15,7 +15,7 @@ import {
   BasicRecord,
   Workday
 } from '../domain/basic-data.models';
-import { BasicDataService } from '../infrastructure/basic-data.service';
+import { BasicDataFacade } from '../application/basic-data.facade';
 
 type Row = Record<string, unknown> & { id?: number };
 
@@ -30,7 +30,7 @@ export class BasicDataPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly service = inject(BasicDataService);
+  private readonly service = inject(BasicDataFacade);
   private readonly subscription = new Subscription();
 
   protected readonly config = signal<BasicDataConfig>(BASIC_DATA_CONFIGS.roles);

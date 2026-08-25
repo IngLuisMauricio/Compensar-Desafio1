@@ -15,6 +15,7 @@ export interface Employee {
   readonly id?: number;
   readonly id_user: number;
   readonly id_area: number;
+  readonly id_workday: number;
 }
 
 export interface UserRow extends Record<string, unknown> {
@@ -32,6 +33,7 @@ export interface EmployeeRow extends Record<string, unknown> {
   readonly id?: number;
   readonly id_user: number;
   readonly id_area: number;
+  readonly id_workday: number;
   readonly document_type: string;
   readonly document: number;
   readonly full_name: string;

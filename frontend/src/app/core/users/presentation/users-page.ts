@@ -4,12 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, Subscription, finalize, forkJoin } from 'rxjs';
 
 import { BasicRecord, Workday } from '../../basic-data/domain/basic-data.models';
-import { BasicDataService } from '../../basic-data/infrastructure/basic-data.service';
+import { BasicDataFacade } from '../../basic-data/application/basic-data.facade';
 import { CkButton } from '../../../shared/ui/atoms/ck-button/ck-button';
 import { CkField } from '../../../shared/ui/atoms/ck-field/ck-field';
 import { DataTable, TableColumn } from '../../../shared/ui/molecules/data-table/data-table';
 import { Employee, EmployeeRow, User, UserRow, UsersEntity } from '../domain/users.models';
-import { UsersService } from '../infrastructure/users.service';
+import { UsersFacade } from '../application/users.facade';
 
 @Component({
   selector: 'app-users-page',
@@ -22,8 +22,8 @@ export class UsersPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly usersService = inject(UsersService);
-  private readonly basicDataService = inject(BasicDataService);
+  private readonly usersService = inject(UsersFacade);
+  private readonly basicDataService = inject(BasicDataFacade);
   private readonly subscription = new Subscription();
 
   protected readonly entity = signal<UsersEntity>('users');
@@ -52,7 +52,8 @@ export class UsersPage implements OnInit, OnDestroy {
 
   protected readonly employeeForm = this.formBuilder.nonNullable.group({
     id_user: [0, [Validators.required, Validators.min(1)]],
-    id_area: [0, [Validators.required, Validators.min(1)]]
+    id_area: [0, [Validators.required, Validators.min(1)]],
+    id_workday: [0, [Validators.required, Validators.min(1)]]
   });
 
   protected readonly title = computed(() => (this.entity() === 'users' ? 'Usuarios' : 'Empleados'));
@@ -72,7 +73,7 @@ export class UsersPage implements OnInit, OnDestroy {
         document_type: user ? this.nameById(this.documentTypes(), user.id_document_type) : '',
         full_name: user ? `${user.first_name} ${user.last_name}` : '',
         area: this.nameById(this.areas(), employee.id_area),
-        workday: this.workdays().length ? 'Disponible en catalogo' : 'Sin catalogo'
+        workday: this.workdayLabel(employee.id_workday)
       };
     })
   );
@@ -145,7 +146,8 @@ export class UsersPage implements OnInit, OnDestroy {
     this.selectedEmployeeId.set(row?.['id'] ? Number(row['id']) : null);
     this.employeeForm.reset({
       id_user: row?.['id_user'] ? Number(row['id_user']) : 0,
-      id_area: row?.['id_area'] ? Number(row['id_area']) : 0
+      id_area: row?.['id_area'] ? Number(row['id_area']) : 0,
+      id_workday: row?.['id_workday'] ? Number(row['id_workday']) : 0
     });
     this.employeeModalOpen.set(true);
   }
@@ -270,5 +272,10 @@ export class UsersPage implements OnInit, OnDestroy {
 
   private nameById(records: BasicRecord[], id: number): string {
     return records.find((record) => record.id === id)?.name ?? '';
+  }
+
+  private workdayLabel(id: number): string {
+    const workday = this.workdays().find((record) => record.id === id);
+    return workday ? `${workday.start_hour} - ${workday.end_hour}` : '';
   }
 }

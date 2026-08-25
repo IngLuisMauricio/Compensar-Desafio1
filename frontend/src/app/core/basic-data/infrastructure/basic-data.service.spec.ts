@@ -52,6 +52,15 @@ describe('BasicDataService', () => {
     });
   });
 
+  it('normalizes nullable api values through mappers', (done) => {
+    http.get.mockReturnValue(of({ data: [{ id: 1, start_hour: '08:00:00', end_hour: null }] }));
+
+    TestBed.inject(BasicDataService).listWorkdays().subscribe((result) => {
+      expect(result).toEqual([{ id: 1, start_hour: '08:00', end_hour: '' }]);
+      done();
+    });
+  });
+
   it('deletes a record', (done) => {
     http.delete.mockReturnValue(of({ data: null }));
 

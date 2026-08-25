@@ -4,7 +4,7 @@
       <p>Datos Basicos</p>
       <h1>{{ config().title }}</h1>
     </div>
-    <app-ck-button variant="ghost" icon="R" (click)="resetForm()">Limpiar</app-ck-button>
+    <app-ck-button variant="ghost" icon="reset" (click)="resetForm()">Limpiar</app-ck-button>
   </header>
 
   <form class="editor" [formGroup]="form" (ngSubmit)="submit()">
@@ -21,7 +21,7 @@
       </app-ck-field>
     }
 
-    <app-ck-button type="submit" icon="S" [disabled]="loading()">
+    <app-ck-button type="submit" icon="save" [disabled]="loading()">
       {{ selectedId() ? 'Actualizar' : 'Crear' }}
     </app-ck-button>
   </form>

@@ -5,9 +5,9 @@
       <h1>{{ title() }}</h1>
     </div>
     @if (entity() === 'employees') {
-      <app-ck-button icon="+" (click)="openEmployeeModal()">Nueva relacion</app-ck-button>
+      <app-ck-button icon="add" (click)="openEmployeeModal()">Nueva relacion</app-ck-button>
     } @else {
-      <app-ck-button variant="ghost" icon="R" (click)="resetForms()">Limpiar</app-ck-button>
+      <app-ck-button variant="ghost" icon="reset" (click)="resetForms()">Limpiar</app-ck-button>
     }
   </header>
 
@@ -47,7 +47,7 @@
           }
         </select>
       </app-ck-field>
-      <app-ck-button type="submit" icon="S" [disabled]="loading()">
+      <app-ck-button type="submit" icon="save" [disabled]="loading()">
         {{ selectedUserDocument() ? 'Actualizar' : 'Crear' }}
       </app-ck-button>
     </form>
@@ -85,9 +85,18 @@
           </select>
         </app-ck-field>
 
+        <app-ck-field label="Jornada laboral">
+          <select formControlName="id_workday">
+            <option [ngValue]="0">Seleccione</option>
+            @for (workday of workdays(); track workday.id) {
+              <option [ngValue]="workday.id">{{ workday.start_hour }} - {{ workday.end_hour }}</option>
+            }
+          </select>
+        </app-ck-field>
+
         <div class="modal__actions">
-          <app-ck-button variant="ghost" icon="C" (click)="closeEmployeeModal()">Cancelar</app-ck-button>
-          <app-ck-button type="submit" icon="S" [disabled]="loading()">Guardar</app-ck-button>
+          <app-ck-button variant="ghost" icon="close" (click)="closeEmployeeModal()">Cancelar</app-ck-button>
+          <app-ck-button type="submit" icon="save" [disabled]="loading()">Guardar</app-ck-button>
         </div>
       </form>
     </div>

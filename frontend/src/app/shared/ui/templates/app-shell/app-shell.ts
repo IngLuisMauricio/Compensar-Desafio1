@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 
 import { NAVIGATION_SECTIONS } from '../../../../config/navigation.config';
-import { AuthService } from '../../../../core/auth/infrastructure/auth.service';
+import { AuthFacade } from '../../../../core/auth/application/auth.facade';
 import { SessionService } from '../../../services/session.service';
 import { SideMenu } from '../../organisms/side-menu/side-menu';
 
@@ -15,7 +15,7 @@ import { SideMenu } from '../../organisms/side-menu/side-menu';
 })
 export class AppShell {
   protected readonly sections = NAVIGATION_SECTIONS;
-  private readonly authService = inject(AuthService);
+  private readonly authService = inject(AuthFacade);
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
 

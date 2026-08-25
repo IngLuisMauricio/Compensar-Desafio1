@@ -16,7 +16,7 @@
         <p class="login__error">{{ error() }}</p>
       }
 
-      <app-ck-button type="submit" icon=">" [disabled]="loading()">
+      <app-ck-button type="submit" icon="enter" [disabled]="loading()">
         {{ loading() ? 'Ingresando...' : 'Ingresar' }}
       </app-ck-button>
     </form>

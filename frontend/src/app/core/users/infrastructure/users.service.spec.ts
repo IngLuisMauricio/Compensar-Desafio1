@@ -60,7 +60,7 @@ describe('UsersService', () => {
   });
 
   it('performs employee crud calls', (done) => {
-    const employee = { id: 1, id_user: 1001, id_area: 1 };
+    const employee = { id: 1, id_user: 1001, id_area: 1, id_workday: 1 };
     const service = TestBed.inject(UsersService);
     http.get.mockReturnValue(of({ data: [employee] }));
     http.post.mockReturnValue(of({ data: employee }));
