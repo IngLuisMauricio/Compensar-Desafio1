@@ -1,0 +1,95 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <p>Usuarios</p>
+      <h1>{{ title() }}</h1>
+    </div>
+    @if (entity() === 'employees') {
+      <app-ck-button icon="+" (click)="openEmployeeModal()">Nueva relacion</app-ck-button>
+    } @else {
+      <app-ck-button variant="ghost" icon="R" (click)="resetForms()">Limpiar</app-ck-button>
+    }
+  </header>
+
+  @if (entity() === 'users') {
+    <form class="editor" [formGroup]="userForm" (ngSubmit)="submitUser()">
+      <app-ck-field label="Documento">
+        <input type="number" formControlName="document" />
+      </app-ck-field>
+      <app-ck-field label="Tipo documento">
+        <select formControlName="id_document_type">
+          <option [ngValue]="0">Seleccione</option>
+          @for (type of documentTypes(); track type.id) {
+            <option [ngValue]="type.id">{{ type.name }}</option>
+          }
+        </select>
+      </app-ck-field>
+      <app-ck-field label="Nombres">
+        <input type="text" formControlName="first_name" />
+      </app-ck-field>
+      <app-ck-field label="Apellidos">
+        <input type="text" formControlName="last_name" />
+      </app-ck-field>
+      <app-ck-field label="Telefono">
+        <input type="number" formControlName="phone" />
+      </app-ck-field>
+      <app-ck-field label="Correo">
+        <input type="email" formControlName="email" />
+      </app-ck-field>
+      <app-ck-field label="Direccion">
+        <input type="text" formControlName="address" />
+      </app-ck-field>
+      <app-ck-field label="Rol">
+        <select formControlName="id_role">
+          <option [ngValue]="0">Seleccione</option>
+          @for (role of roles(); track role.id) {
+            <option [ngValue]="role.id">{{ role.name }}</option>
+          }
+        </select>
+      </app-ck-field>
+      <app-ck-button type="submit" icon="S" [disabled]="loading()">
+        {{ selectedUserDocument() ? 'Actualizar' : 'Crear' }}
+      </app-ck-button>
+    </form>
+  }
+
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  <app-data-table [columns]="columns()" [rows]="rows()" (edit)="edit($event)" (remove)="remove($event)" />
+
+  @if (employeeModalOpen()) {
+    <div class="modal" role="dialog" aria-modal="true">
+      <form class="modal__panel" [formGroup]="employeeForm" (ngSubmit)="submitEmployee()">
+        <header>
+          <h2>{{ selectedEmployeeId() ? 'Editar empleado' : 'Nuevo empleado' }}</h2>
+          <button type="button" aria-label="Cerrar" (click)="closeEmployeeModal()">X</button>
+        </header>
+
+        <app-ck-field label="Usuario">
+          <select formControlName="id_user">
+            <option [ngValue]="0">Seleccione</option>
+            @for (user of users(); track user.document) {
+              <option [ngValue]="user.document">{{ user.document }} - {{ user.first_name }} {{ user.last_name }}</option>
+            }
+          </select>
+        </app-ck-field>
+
+        <app-ck-field label="Area">
+          <select formControlName="id_area">
+            <option [ngValue]="0">Seleccione</option>
+            @for (area of areas(); track area.id) {
+              <option [ngValue]="area.id">{{ area.name }}</option>
+            }
+          </select>
+        </app-ck-field>
+
+        <div class="modal__actions">
+          <app-ck-button variant="ghost" icon="C" (click)="closeEmployeeModal()">Cancelar</app-ck-button>
+          <app-ck-button type="submit" icon="S" [disabled]="loading()">Guardar</app-ck-button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

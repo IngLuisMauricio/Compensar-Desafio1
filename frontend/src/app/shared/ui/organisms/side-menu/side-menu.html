@@ -1,0 +1,19 @@
+<aside class="menu">
+  <div class="brand">
+    <strong>Compensar</strong>
+    <span>Gestion de empleados</span>
+  </div>
+
+  <nav>
+    @for (section of sections(); track section.label) {
+      <section>
+        <h2>{{ section.label }}</h2>
+        @for (item of section.items; track item.route) {
+          <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
+        }
+      </section>
+    }
+  </nav>
+
+  <button type="button" (click)="logout.emit()">Cerrar sesion</button>
+</aside>

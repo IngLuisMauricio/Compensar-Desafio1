@@ -1,0 +1,98 @@
+@use '../../../../styles/tokens' as *;
+
+.page {
+  display: grid;
+  gap: $space-5;
+}
+
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.page__header p {
+  margin: 0 0 $space-1;
+  color: $color-text-muted;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: $color-text;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+  gap: $space-4;
+  padding: $space-4;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+}
+
+.message {
+  margin: 0;
+  color: $color-success;
+  font-weight: 700;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: $space-5;
+  background: rgba(17, 24, 39, 0.42);
+}
+
+.modal__panel {
+  width: min(100%, 460px);
+  display: grid;
+  gap: $space-4;
+  padding: $space-5;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-md;
+}
+
+.modal__panel header,
+.modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.modal__panel header button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  color: $color-text;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .page__header,
+  .modal__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

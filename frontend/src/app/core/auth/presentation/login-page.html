@@ -1,0 +1,24 @@
+<main class="login">
+  <section class="login__panel">
+    <p class="login__eyebrow">Compensar</p>
+    <h1>User Manager</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-ck-field label="Usuario">
+        <input type="text" formControlName="username" autocomplete="username" />
+      </app-ck-field>
+
+      <app-ck-field label="Contrasena">
+        <input type="password" formControlName="password" autocomplete="current-password" />
+      </app-ck-field>
+
+      @if (error()) {
+        <p class="login__error">{{ error() }}</p>
+      }
+
+      <app-ck-button type="submit" icon=">" [disabled]="loading()">
+        {{ loading() ? 'Ingresando...' : 'Ingresar' }}
+      </app-ck-button>
+    </form>
+  </section>
+</main>

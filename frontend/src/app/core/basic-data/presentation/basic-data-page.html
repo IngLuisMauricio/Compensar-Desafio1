@@ -1,0 +1,34 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <p>Datos Basicos</p>
+      <h1>{{ config().title }}</h1>
+    </div>
+    <app-ck-button variant="ghost" icon="R" (click)="resetForm()">Limpiar</app-ck-button>
+  </header>
+
+  <form class="editor" [formGroup]="form" (ngSubmit)="submit()">
+    @if (config().isWorkday) {
+      <app-ck-field label="Hora inicio">
+        <input type="time" formControlName="start_hour" />
+      </app-ck-field>
+      <app-ck-field label="Hora fin">
+        <input type="time" formControlName="end_hour" />
+      </app-ck-field>
+    } @else {
+      <app-ck-field label="Nombre">
+        <input type="text" formControlName="name" />
+      </app-ck-field>
+    }
+
+    <app-ck-button type="submit" icon="S" [disabled]="loading()">
+      {{ selectedId() ? 'Actualizar' : 'Crear' }}
+    </app-ck-button>
+  </form>
+
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  <app-data-table [columns]="columns()" [rows]="rows()" (edit)="edit($event)" (remove)="remove($event)" />
+</section>

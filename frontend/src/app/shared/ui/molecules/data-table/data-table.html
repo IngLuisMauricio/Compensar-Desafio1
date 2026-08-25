@@ -1,0 +1,29 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th>{{ column.label }}</th>
+        }
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row['id'] ?? row['document']) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            <td>{{ value(row, column.key) }}</td>
+          }
+          <td>
+            <button type="button" title="Editar" aria-label="Editar" (click)="edit.emit(row)">E</button>
+            <button type="button" title="Eliminar" aria-label="Eliminar" (click)="remove.emit(row)">X</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td class="empty" [attr.colspan]="columns().length + 1">Sin registros</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

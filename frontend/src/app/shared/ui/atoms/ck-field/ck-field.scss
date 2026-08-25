@@ -1,0 +1,23 @@
+.field {
+  display: grid;
+  gap: 7px;
+  color: var(--ck-color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field :where(input, select) {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--ck-color-border);
+  border-radius: var(--ck-radius-md);
+  padding: 0 12px;
+  color: var(--ck-color-text);
+  background: #fff;
+}
+
+.field :where(input, select):focus {
+  outline: none;
+  box-shadow: var(--ck-focus);
+  border-color: var(--ck-color-primary);
+}
