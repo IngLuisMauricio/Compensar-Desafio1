@@ -82,6 +82,16 @@ docker compose up -d --build
 
 La exposicion publica y el proxy interno se definen con las variables de cada `.env`.
 
+## URLs locales
+
+Con la configuracion local por defecto, las URLs que se pueden copiar y pegar en el navegador son:
+
+- Frontend: `http://localhost:4200/login`
+- Swagger del backend: `http://localhost:4200/swagger-ui/index.html`
+- OpenAPI del backend: `http://localhost:4200/v3/api-docs`
+
+El frontend expone estas rutas mediante Nginx. El backend y la base de datos no se exponen directamente al navegador.
+
 ## Admin generico
 
 Despues de levantar la DB, crear el usuario admin con un hash BCrypt:
