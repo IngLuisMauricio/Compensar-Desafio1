@@ -1,0 +1,93 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.keystore
+*.jks
+
+# External packages and package manager caches
+node_modules/
+**/node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/install-state.gz
+
+# Angular, Nx and frontend generated output
+frontend/.angular/
+frontend/.nx/
+frontend/dist/
+frontend/coverage/
+.angular/
+.nx/
+dist/
+coverage/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Java, Maven and Spring Boot generated output
+backend/**/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+.mvn/timing.properties
+
+# IDE and editor local settings
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs, reports and temporary files
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+test-results/
+reports/
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Docker and database local runtime artifacts
+docker-compose.override.yml
+compose.override.yml
+*.local.yml
+deployment/**/data/
+deployment/**/.data/
+postgres-data/
+pgdata/
+*.dump
+*.backup
+
+# Local scripting/tooling environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
