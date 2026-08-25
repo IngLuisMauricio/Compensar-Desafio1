@@ -1,17 +1,46 @@
 param(
     [string]$ContainerName = "Compensar-Desafio1-db",
+    [string]$EnvFile = ".\deployment\database\.env",
     [string]$DatabaseName = $env:APP_DATABASE_NAME,
     [string]$DatabaseUser = $env:POSTGRES_USER,
     [string]$SqlFile = ".\deployment\database\user_manager_db\02_create_admin_user.sql",
-    [string]$AdminUsername = "admin",
-    [string]$AdminPasswordHash = '$2a$10$x76epPJd4.UKCSUQLRiZrO7LOv0QaVV8N2OqHAh9n2Cyx/oyt1Bh2',
-    [int]$AdminDocument = 999999999,
-    [string]$AdminFirstName = "Admin",
-    [string]$AdminLastName = "Compensar",
-    [int]$AdminPhone = 300000000,
-    [string]$AdminEmail = "admin@compensar.local",
-    [string]$AdminAddress = "Compensar"
+    [string]$AdminUsername = $env:APP_ADMIN_USERNAME,
+    [string]$AdminPasswordHash = $env:APP_ADMIN_PASSWORD_HASH,
+    [string]$AdminDocument = $env:APP_ADMIN_DOCUMENT,
+    [string]$AdminFirstName = $env:APP_ADMIN_FIRST_NAME,
+    [string]$AdminLastName = $env:APP_ADMIN_LAST_NAME,
+    [string]$AdminPhone = $env:APP_ADMIN_PHONE,
+    [string]$AdminEmail = $env:APP_ADMIN_EMAIL,
+    [string]$AdminAddress = $env:APP_ADMIN_ADDRESS
 )
+
+if (Test-Path -LiteralPath $EnvFile) {
+    Get-Content -LiteralPath $EnvFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith('#')) {
+            $name, $value = $line -split '=', 2
+            if ($name) {
+                $normalizedValue = $value.Trim()
+                if (($normalizedValue.StartsWith("'") -and $normalizedValue.EndsWith("'")) -or
+                    ($normalizedValue.StartsWith('"') -and $normalizedValue.EndsWith('"'))) {
+                    $normalizedValue = $normalizedValue.Substring(1, $normalizedValue.Length - 2)
+                }
+                [Environment]::SetEnvironmentVariable($name.Trim(), $normalizedValue, 'Process')
+            }
+        }
+    }
+}
+
+$DatabaseName = if ($DatabaseName) { $DatabaseName } else { $env:APP_DATABASE_NAME }
+$DatabaseUser = if ($DatabaseUser) { $DatabaseUser } else { $env:POSTGRES_USER }
+$AdminUsername = if ($AdminUsername) { $AdminUsername } else { $env:APP_ADMIN_USERNAME }
+$AdminPasswordHash = if ($AdminPasswordHash) { $AdminPasswordHash } else { $env:APP_ADMIN_PASSWORD_HASH }
+$AdminDocument = if ($AdminDocument) { $AdminDocument } else { $env:APP_ADMIN_DOCUMENT }
+$AdminFirstName = if ($AdminFirstName) { $AdminFirstName } else { $env:APP_ADMIN_FIRST_NAME }
+$AdminLastName = if ($AdminLastName) { $AdminLastName } else { $env:APP_ADMIN_LAST_NAME }
+$AdminPhone = if ($AdminPhone) { $AdminPhone } else { $env:APP_ADMIN_PHONE }
+$AdminEmail = if ($AdminEmail) { $AdminEmail } else { $env:APP_ADMIN_EMAIL }
+$AdminAddress = if ($AdminAddress) { $AdminAddress } else { $env:APP_ADMIN_ADDRESS }
 
 if ([string]::IsNullOrWhiteSpace($DatabaseUser)) {
     throw "DatabaseUser is required. Pass -DatabaseUser or set POSTGRES_USER."
@@ -22,7 +51,23 @@ if ([string]::IsNullOrWhiteSpace($DatabaseName)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($AdminPasswordHash)) {
-    throw "AdminPasswordHash is required. Pass a BCrypt hash or set ADMIN_PASSWORD_HASH."
+    throw "AdminPasswordHash is required. Pass a BCrypt hash or set APP_ADMIN_PASSWORD_HASH."
+}
+
+$requiredAdminValues = @{
+    AdminUsername = $AdminUsername
+    AdminDocument = $AdminDocument
+    AdminFirstName = $AdminFirstName
+    AdminLastName = $AdminLastName
+    AdminPhone = $AdminPhone
+    AdminEmail = $AdminEmail
+    AdminAddress = $AdminAddress
+}
+
+foreach ($item in $requiredAdminValues.GetEnumerator()) {
+    if ([string]::IsNullOrWhiteSpace($item.Value)) {
+        throw "$($item.Key) is required. Set the corresponding APP_ADMIN_* environment variable."
+    }
 }
 
 $resolvedSqlFile = Resolve-Path -LiteralPath $SqlFile

@@ -24,7 +24,17 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**",
+                                "/docs",
+                                "/docs/**",
+                                "/openapi",
+                                "/openapi/**")
+                        .permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwt_filter, UsernamePasswordAuthenticationFilter.class)
                 .build();

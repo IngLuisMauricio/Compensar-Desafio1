@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,6 +22,19 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final Set<String> PUBLIC_EXACT_PATHS = Set.of(
+            "/api/auth/login",
+            "/actuator/health",
+            "/swagger-ui.html",
+            "/v3/api-docs",
+            "/docs",
+            "/openapi");
+    private static final List<String> PUBLIC_PATH_PREFIXES = List.of(
+            "/swagger-ui/",
+            "/v3/api-docs/",
+            "/docs/",
+            "/openapi/");
 
     private final JwtService jwt_service;
     private final SessionValidator session_validator;
@@ -38,7 +52,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filter_chain) throws ServletException, IOException {
         String path = request.getRequestURI();
-        if (path.equals("/api/auth/login") || path.equals("/actuator/health")) {
+        if (is_public_path(path)) {
             filter_chain.doFilter(request, response);
             return;
         }
@@ -70,5 +84,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     "request_id", request.getHeader("X-Request-ID") == null ? "unknown" : request.getHeader("X-Request-ID"),
                     "date", OffsetDateTime.now().toString()));
         }
+    }
+
+    private boolean is_public_path(String path) {
+        return PUBLIC_EXACT_PATHS.contains(path) || PUBLIC_PATH_PREFIXES.stream().anyMatch(path::startsWith);
     }
 }

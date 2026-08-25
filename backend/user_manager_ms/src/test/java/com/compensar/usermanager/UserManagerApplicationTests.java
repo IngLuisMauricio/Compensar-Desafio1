@@ -1,5 +1,6 @@
 package com.compensar.usermanager;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -121,6 +122,21 @@ class UserManagerApplicationTests {
         mock_mvc.perform(get("/api/basic-tables/areas"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.message").value("Unauthorized"));
+    }
+
+    @Test
+    void allows_public_endpoints_without_valid_token() throws Exception {
+        mock_mvc.perform(post("/api/auth/login")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer invalid-token")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"mauro\",\"password\":\"Password123\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.token").isNotEmpty());
+
+        MvcResult openapi_result = mock_mvc.perform(get("/v3/api-docs")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer invalid-token"))
+                .andReturn();
+        assertThat(openapi_result.getResponse().getStatus()).isNotEqualTo(401);
     }
 
     @Test

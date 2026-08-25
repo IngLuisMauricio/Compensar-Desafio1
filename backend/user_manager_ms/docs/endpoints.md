@@ -16,8 +16,16 @@ No requiere autenticacion:
 | Metodo | Ruta |
 |---|---|
 | POST | `/api/auth/login` |
+| GET | `/swagger-ui.html` |
+| GET | `/swagger-ui/**` |
+| GET | `/v3/api-docs` |
+| GET | `/v3/api-docs/**` |
+| GET | `/docs` |
+| GET | `/docs/**` |
+| GET | `/openapi` |
+| GET | `/openapi/**` |
 
-Todas las demas rutas requieren header:
+Los endpoints de login y documentacion ignoran cualquier header `Authorization` previo o vencido. Todas las demas rutas requieren header:
 
 ```http
 Authorization: Bearer <jwt>
